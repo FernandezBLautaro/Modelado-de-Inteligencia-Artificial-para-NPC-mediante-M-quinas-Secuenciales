@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPC · Máquina de Mealy</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/model.js"></script>
+  <script defer src="js/graph.js"></script>
+  <script defer src="js/simulation.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Simulador de NPC · Máquina de Mealy</h1>
+    <p>M = ⟨Q, Σ<sub>E</sub>, Σ<sub>S</sub>, f, g, q0⟩ &nbsp; q0 = q_Patrulla</p>
+  </header>
+  <main>
+    <!-- Izquierdo -->
+    <section aria-label="Autómata">
+      <h2>Diagrama del autómata <span class="badge" id="badge">q_Patrulla</span></h2>
+      <svg id="graph" viewBox="0 0 360 430" role="img" aria-label="Grafo de estados"></svg>
+      <p class="note">Aristas: estímulo / salida. Los bucles propios y las transiciones con λ se listan en la tarjeta. Pulsa una fila para disparar ese estímulo.</p>
+      <table class="tr" id="trans"></table>
+    </section>
+
+    <!-- Central -->
+    <section class="c-mid" aria-label="Simulación">
+      <h2>Simulación 2D <small>Arrastra el cuadrado azul</small></h2>
+      <div class="wrap"><canvas id="cv" width="640" height="440" tabindex="0" aria-label="Mapa del juego"></canvas></div>
+      <div class="hud">
+        <div class="leg">
+          <span><i style="background:var(--c-pat)"></i>Patrulla</span><span><i style="background:var(--c-ale)"></i>Alerta</span>
+          <span><i style="background:var(--c-per)"></i>Persecución</span><span><i style="background:var(--c-ata)"></i>Ataque</span>
+          <span><i style="background:var(--c-hui)"></i>Huida</span>
+        </div>
+        <label class="chk"><input type="checkbox" id="auto"> Sensores automáticos (v, p, r, t)</label>
+      </div>
+    </section>
+
+    <!-- Derecho -->
+    <section aria-label="Control">
+      <h2>Panel de control</h2>
+      <div class="btns">
+        <button data-s="v"><b>v</b>Jugador visto</button>
+        <button data-s="p"><b>p</b>Jugador perdido</button>
+        <button data-s="r"><b>r</b>En rango</button>
+        <button data-s="d"><b>d</b>Daño crítico</button>
+        <button data-s="t" class="wide"><b>t</b>Timer agotado</button>
+        <button id="seq" class="wide pri">Ejecutar secuencia automática (t v r p d)</button>
+        <button id="rst" class="wide dng">Reiniciar simulación</button>
+      </div>
+      <div class="cfg"><span>Configuración instantánea</span><br><code id="cfg">ε q_Patrulla ε</code></div>
+      <h2 style="margin-top:12px">Registro de pasos</h2>
+      <div class="logbox"><table class="log"><thead><tr><th>Paso</th><th>Anterior</th><th>Estímulo</th><th>Salida</th><th>Resultante</th><th>Configuración</th></tr></thead><tbody id="log"></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>
